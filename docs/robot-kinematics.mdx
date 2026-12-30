@@ -1,0 +1,115 @@
+---
+title: 6-DoF Robot Arm Kinematics
+description: "An original 6-DoF desktop robot arm designed in Fusion 360 and modeled in MATLAB, with forward and inverse kinematics, trajectory planning, Jacobian and workspace analysis."
+sidebar_position: 2.75
+sidebar_custom_props:
+  image: /img/projects/robot-kinematics.jpg
+---
+
+import matlabHome from './assets/robot-kinematics/matlab-home.jpg';
+import frames from './assets/robot-kinematics/frames.jpg';
+import ikPose1 from './assets/robot-kinematics/ik-pose1.jpg';
+import ikPose3 from './assets/robot-kinematics/ik-pose3.jpg';
+import pathsVideo from './assets/robot-kinematics/paths.mp4';
+import pathsPoster from './assets/robot-kinematics/paths-poster.jpg';
+import ModelViewer from '@site/src/components/ModelViewer';
+
+![Fusion 360 render of a six-joint desktop robot arm in its L-shaped home pose: round base, vertical upper arm, horizontal forearm, wrist block and a pointed tool](./assets/robot-kinematics/assembly.jpg)
+
+**Role:** Designer and analyst · **Team:** Solo · **Timeline:** Fall 2026
+
+**Tools:** Fusion 360, MATLAB, Robotics System Toolbox
+
+## Overview
+
+For MFET 34800, Purdue's intro to robot kinematics course, I designed an original six-joint desktop
+robot arm and worked through its full kinematic analysis. I loosely based the layout on a desktop
+teaching arm. I modeled all eight links from scratch in Fusion 360 and built the robot in MATLAB. Then I
+solved where the tool goes, how to reach a given pose, how to trace shapes, and how loads at the
+tool reach the motors. This was a design and analysis project, so the arm exists in CAD and
+simulation only.
+
+<ModelViewer
+  src="/models/robot-kinematics-arm.glb"
+  alt="Interactive 3D model of the six-joint robot arm tracing a circle, a square and a sine wave"
+  cameraOrbit="135deg 70deg 0.95m"
+  cameraTarget="0.11m 0.14m 0m"
+  caption="The actual link CAD, playing back the computed joint trajectories. Drag to rotate."
+/>
+
+## What I did
+
+- Designed the arm's geometry, with a 120 mm base, 180 mm upper arm, 160 mm forearm, 40 mm wrist
+  offset and 100 mm tool, for about 479 mm of reach. I set joint limits to avoid self-collision
+- Assigned modified DH frames to all six joints and modeled each link in Fusion 360 with its origin on
+  its frame, so the exported STL meshes dropped into MATLAB in the right place
+- Built the arm as a MATLAB `rigidBodyTree` and checked forward kinematics three ways: the toolbox,
+  my own frame-by-frame transform chain, and a hand calculation. All three agreed exactly
+- Solved inverse kinematics numerically for three goal poses, with position errors below
+  4 × 10⁻⁸ mm and every joint inside its limits
+- Planned circle, square and sine-wave tool paths with smooth rest-to-rest cubic timing, solving IK
+  at each of 101 samples per path. The worst tracking error was 6 × 10⁻⁸ mm
+- Used the Jacobian to find tool velocity and joint torques. A 10 N load at the tool needs 3.5 N·m at
+  the shoulder, and I confirmed this with a power balance
+- Mapped the reachable workspace by sampling 60,000 random joint configurations, and used it to
+  confirm the paths fit comfortably
+
+<div className="photo-row">
+  <figure>
+    <img src={matlabHome} alt="MATLAB 3D plot of the robot's CAD meshes assembled at the home pose, matching the Fusion model" loading="lazy" />
+    <figcaption>The Fusion meshes assembled in MATLAB using only the frame transforms.</figcaption>
+  </figure>
+  <figure>
+    <img src={frames} alt="Semi-transparent robot in MATLAB with coordinate frames 0 through 7 drawn at each joint" loading="lazy" />
+    <figcaption>Frames 0 to 7 at the home pose.</figcaption>
+  </figure>
+</div>
+
+## Challenges
+
+Fusion 360 can't pick a coordinate system when it exports a mesh. To get around this, I fixed the
+frame table, joint layout and overall design first. Then I modeled each link in its own file, with
+the origin exactly on that link's frame. This order of work wasn't taught in class, but it meant the
+MATLAB model assembled correctly on the first try. Small CAD mistakes, like a wrist hole 0.5 mm off or
+a tool mesh facing the wrong way, showed up right away as mismatched parts and were quick to fix.
+
+The 40 mm wrist offset keeps the last three joint axes from meeting at one point. That rules out a
+closed-form inverse kinematics solution, so I used a numerical solver and seeded each path sample
+with the previous solution to keep the motion smooth. The first path plane I tried, at z = 150 mm,
+pushed the wrist pitch joint into its limit with the tool pointing down. I moved the paths down to
+z = 50 mm, where every joint stays at least 20° inside its limits.
+
+<div className="photo-row">
+  <figure>
+    <img src={ikPose1} alt="Robot reaching down with the tool pointing straight at the table, goal frame drawn at the tool tip" loading="lazy" />
+    <figcaption>IK solution: tool pointing straight down.</figcaption>
+  </figure>
+  <figure>
+    <img src={ikPose3} alt="Robot reaching out to the right with the tool tilted down, goal frame drawn at the tool tip" loading="lazy" />
+    <figcaption>IK solution: tool tilted down and to the right.</figcaption>
+  </figure>
+</div>
+
+## Results
+
+Forward kinematics, inverse kinematics, path tracking and the Jacobian all agreed within numerical
+precision. All three paths ran smoothly with every joint inside its limits.
+
+<figure className="video-figure">
+  <video className="video" src={pathsVideo} poster={pathsPoster} autoPlay loop muted playsInline controls />
+  <figcaption>The arm tracing the circle, square and sine-wave paths, with the tool pointing straight down the whole time.</figcaption>
+</figure>
+
+![A roughly spherical cloud of 60,000 reachable tool positions colored by height, with the three planned paths near the bottom](./assets/robot-kinematics/workspace.jpg)
+
+The arm in simulation has known limits. The joint limits allow poses below the table, the model has
+no collision checking or dynamics, and the solver returns only one of several possible
+configurations. Next steps would be tightening the shoulder and elbow limits, adding collision
+detection, switching to a smoother motion profile, and using the Jacobian torques to size real
+motors. For an arm I built and programmed in hardware, see the
+[desktop robot arm](./desktop-robot-arm.mdx).
+
+## Links
+
+- [Full project report (PDF)](pathname:///files/robot-kinematics-report.pdf)
+- MATLAB code is withheld for academic integrity
