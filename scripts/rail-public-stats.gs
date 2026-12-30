@@ -1,11 +1,11 @@
 /**
  * RAIL public stats endpoint for dillonmichlena.com
  *
- * Paste this into the FabOps RAIL's Apps Script project (Extensions → Apps Script),
+ * Paste this into the FabOps RAIL's Apps Script project (Extensions -> Apps Script),
  * as a new file, then deploy it as a web app:
- *   Deploy → New deployment → type "Web app"
+ *   Deploy -> New deployment -> type "Web app"
  *   Execute as: Me    Who has access: Anyone
- * Copy the web app URL (ends in /exec) into docusaurus.config.js → customFields.railStatsUrl.
+ * Copy the web app URL (ends in /exec) into docusaurus.config.js -> customFields.railStatsUrl.
  *
  * What it shares: ONLY aggregate counts (totals, counts per status, done/total per subteam)
  * and a timestamp. No part names, member names, notes or any other cell contents leave the sheet.

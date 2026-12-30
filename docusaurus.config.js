@@ -122,7 +122,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Dillon Michlena`,
+        copyright: `Copyright ${new Date().getFullYear()} Dillon Michlena`,
       },
       prism: {
         theme: prismThemes.github,

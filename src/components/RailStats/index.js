@@ -33,7 +33,7 @@ export default function RailStats() {
     return (
       <div className={styles.panel} aria-busy="true">
         <div className={styles.header}>
-          <span className={styles.live}>Live</span> Loading RAIL data…
+          <span className={styles.live}>Live</span> Loading RAIL data...
         </div>
       </div>
     );
@@ -52,7 +52,7 @@ export default function RailStats() {
   return (
     <div className={styles.panel}>
       <div className={styles.header}>
-        <span className={styles.live}>Live</span> From the RAIL · updated {updated}
+        <span className={styles.live}>Live</span> From the RAIL | updated {updated}
       </div>
 
       <div className={styles.stats}>

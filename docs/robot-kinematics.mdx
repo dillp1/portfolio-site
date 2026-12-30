@@ -16,7 +16,7 @@ import ModelViewer from '@site/src/components/ModelViewer';
 
 ![Fusion 360 render of a six-joint desktop robot arm in its L-shaped home pose: round base, vertical upper arm, horizontal forearm, wrist block and a pointed tool](./assets/robot-kinematics/assembly.jpg)
 
-**Role:** Designer and analyst · **Team:** Solo · **Timeline:** Fall 2026
+**Role:** Designer and analyst | **Team:** Solo | **Timeline:** Fall 2026
 
 **Tools:** Fusion 360, MATLAB, Robotics System Toolbox
 
@@ -46,10 +46,10 @@ simulation only.
 - Built the arm as a MATLAB `rigidBodyTree` and checked forward kinematics three ways: the toolbox,
   my own frame-by-frame transform chain, and a hand calculation. All three agreed exactly
 - Solved inverse kinematics numerically for three goal poses, with position errors below
-  4 × 10⁻⁸ mm and every joint inside its limits
+  4 x 10^-8 mm and every joint inside its limits
 - Planned circle, square and sine-wave tool paths with smooth rest-to-rest cubic timing, solving IK
-  at each of 101 samples per path. The worst tracking error was 6 × 10⁻⁸ mm
-- Used the Jacobian to find tool velocity and joint torques. A 10 N load at the tool needs 3.5 N·m at
+  at each of 101 samples per path. The worst tracking error was 6 x 10^-8 mm
+- Used the Jacobian to find tool velocity and joint torques. A 10 N load at the tool needs 3.5 N-m at
   the shoulder, and I confirmed this with a power balance
 - Mapped the reachable workspace by sampling 60,000 random joint configurations, and used it to
   confirm the paths fit comfortably
@@ -77,7 +77,7 @@ The 40 mm wrist offset keeps the last three joint axes from meeting at one point
 closed-form inverse kinematics solution, so I used a numerical solver and seeded each path sample
 with the previous solution to keep the motion smooth. The first path plane I tried, at z = 150 mm,
 pushed the wrist pitch joint into its limit with the tool pointing down. I moved the paths down to
-z = 50 mm, where every joint stays at least 20° inside its limits.
+z = 50 mm, where every joint stays at least 20 deg inside its limits.
 
 <div className="photo-row">
   <figure>

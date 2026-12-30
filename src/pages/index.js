@@ -18,7 +18,7 @@ function HomepageHeader() {
         <p className="hero__subtitle">Hardware and software engineer interested in all things robotics and engineering.</p>
         <div className={styles.buttons}>
           <Link className={clsx('button button--lg', styles.heroButton)} to="/projects">
-            View Projects →
+            View Projects {'->'}
           </Link>
           <Link
             className={clsx('button button--lg', styles.heroButtonOutline)}
